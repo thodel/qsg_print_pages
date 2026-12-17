@@ -62,7 +62,12 @@ ul.fnl li.np { font: 600 .8rem var(--font-nav); color: var(--muted); margin-top:
 .names .nm a:not(.lk) { color: var(--ink); }
 
 /* page browser */
-#pager .l { display: block; }
+/* page view: printed line numbers in a column of their own, so that every line of a page starts at the same edge */
+#pager { position: relative; --num: 2.6rem; }
+#pager .ab .l { padding-left: 0; text-indent: 0; }
+#pager:has(.ln) > :not(.pbar) { margin-left: var(--num); }
+#pager .ab .ln { position: absolute; left: 0; width: calc(var(--num) - .9rem); margin: 0; line-height: 26px; }
+@media (max-width: 640px) { #pager { --num: 1.9rem; } #pager .ab .ln { width: calc(var(--num) - .5rem); } }
 #pager .pbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font: 1rem var(--font-nav); margin: 10px 0; padding: 8px 12px;
   background: var(--panel); border: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
 #pager .pbar input { font: 1rem var(--font-nav); padding: 3px 6px; border: 1px solid var(--border); }
