@@ -1,0 +1,94 @@
+/* Quellen zur Schweizer Geschichte: additions on top of style.css (frame of ssrq_print/qw_print) */
+a.card { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+a.card:hover { border-left-color: var(--accent); }
+a.card b { font: 600 1.35rem var(--font-head); color: var(--link); }
+.figures { font: 1.05rem var(--font-nav); }
+.hero { padding-top: 12px; }
+.frm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-family: var(--font-nav); }
+.frm input[type=search], .frm select { font: 1rem var(--font-ui); padding: 7px 10px; border: 1px solid var(--border); background: var(--panel); max-width: 100%; }
+.frm input[type=search] { flex: 0 1 26rem; min-width: min(16rem, 100%); }
+.frm button, #dmore, #qmore { font: 600 1rem var(--font-nav); padding: 8px 16px; border: 0; background: var(--accent-dk); color: #fff; cursor: pointer; }
+.letters button { font: .95rem var(--font-nav); margin: 0 2px 4px 0; padding: 3px 8px; border: 1px solid var(--border); background: var(--panel); cursor: pointer; }
+.letters button.on { background: var(--ink); color: #fff; }
+.x-year, .x-text { display: none !important; }
+
+/* tables of pieces */
+table.pieces { table-layout: fixed; overflow-wrap: anywhere; }
+table.pieces th:first-child, table.pieces td.pg:first-child { width: 4.6rem; }
+table.pieces .dt { width: 10.5rem; } table.pieces .pl { width: 8rem; } table.pieces th.pg, table.pieces td.pg { width: 4.2rem; }
+table.pieces th.no { width: 4.6rem; } table.pieces th.vol { width: 8.4rem; } table.pieces td.no { white-space: normal; }
+table.pieces .rg { display: block; color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) {
+  table.vol thead, table.all thead { display: none; }
+  table.vol tr, table.all tr { display: block; border-top: 1px solid var(--border); padding: 6px 4px; }
+  table.vol td, table.all td { display: inline; border: 0; padding: 0 6px 0 0; width: auto !important; }
+  table.vol td:nth-child(4), table.all td:nth-child(4) { display: block; }
+  table.vol td.pg::before { content: "S. "; }
+}
+
+/* text */
+.ab i { font-style: italic; }
+.ab.HEADING { text-align: center; }
+.ab.tradition, .ab.intro, .ab.regest { font-size: 15.5px; }
+.ab.tradition { color: var(--muted); }
+.ab.regest { border-left: 4px solid var(--border); padding-left: 10px; }
+.ab.apparatus, .ab.notes { font-size: 14.5px; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 14px; }
+.ab.other { color: var(--muted); }
+.cap { font: 600 .9rem var(--font-nav); color: var(--muted); margin: 0 0 3px; }
+.mg { font: .8rem var(--font-nav); color: var(--muted); background: var(--bg); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+#pager .l.hit { background: var(--hl); outline: 2px solid #e2c46a; }
+#pager mark, .hits mark { background: #f3df9c; padding: 0 1px; }
+
+/* page of a piece */
+#piece h1 { margin: 0 0 .2rem; }
+#piece .lead { font: 600 1.3rem/1.35 var(--font-ui); margin: 0 0 .2rem; text-wrap: balance; }
+#piece .when { font: 600 1.1rem var(--font-nav); margin: 0 0 .3rem; }
+.pnav { display: flex; flex-flow: row wrap; gap: 6px 14px; align-items: center; margin-bottom: 1rem; font-family: var(--font-nav); }
+.pnav input { font: .95rem var(--font-nav); padding: 3px 6px; border: 1px solid var(--border); }
+#piece .flow { max-width: 46rem; overflow-wrap: anywhere; }
+#piece .ab .l { position: relative; padding-left: 3rem; text-indent: 0; max-width: 46rem; }
+#piece .ab .ln { position: absolute; left: 0; width: 2.2rem; margin: 0; }
+a.pb { display: inline; margin: 0; padding: 0; border: 0; background: none; font: .78rem var(--font-nav); color: var(--muted); text-decoration: none; }
+a.pb:hover { text-decoration: underline; }
+a.fn { cursor: pointer; padding: 0 2px; color: var(--link); }
+ul.fnl { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+ul.fnl li { padding: 2px 4px; overflow-wrap: anywhere; }
+ul.fnl li.on { background: var(--hl); }
+ul.fnl li.np { font: 600 .8rem var(--font-nav); color: var(--muted); margin-top: 6px; }
+.names { background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--cat-ann); padding: 10px 16px; margin: 20px 0; font-size: 15px; max-width: 48rem; }
+.names summary { font: 600 1rem var(--font-nav); cursor: pointer; }
+.names .nm { margin: 4px 0; overflow-wrap: anywhere; }
+.names .nm a { text-decoration: none; } .names .nm a:hover { text-decoration: underline; }
+.names .nm a:not(.lk) { color: var(--ink); }
+
+/* page browser */
+#pager .l { display: block; }
+#pager .pbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font: 1rem var(--font-nav); margin: 10px 0; padding: 8px 12px;
+  background: var(--panel); border: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+#pager .pbar input { font: 1rem var(--font-nav); padding: 3px 6px; border: 1px solid var(--border); }
+
+/* registers */
+ul.sreg { list-style: none; padding: 0; background: var(--panel); border: 1px solid var(--border); }
+ul.sreg > li { border-top: 1px solid var(--border); font-size: 15px; overflow-wrap: anywhere; }
+ul.sreg > li:first-child { border-top: 0; }
+ul.sreg summary, ul.sreg .row { padding: 6px 12px; } ul.sreg summary { cursor: pointer; }
+ul.sreg summary:hover { background: var(--bg); }
+ul.sreg .row.sub { padding-left: 2rem; }
+ul.sreg .row.sec { font: 600 .95rem var(--font-nav); background: var(--cat-source-pale); }
+ul.sreg .m { color: var(--muted); font-size: .92em; }
+ul.sreg .body { padding: 0 12px 12px 28px; }
+ul.sreg .body h3 { font: 600 .95rem var(--font-nav); margin: 12px 0 2px; }
+ul.sreg .body ul { list-style: none; padding-left: 1.2rem; margin: 2px 0; }
+ul.sreg a.src { color: var(--muted); text-decoration: none; }
+ul.sreg .lks { font: .95rem var(--font-nav); margin: 8px 0 4px; }
+.hls { font: 600 .72rem var(--font-nav); background: var(--cat-ann-pale); color: var(--cat-ann-dk); padding: 1px 6px; border-radius: 3px; }
+details.note { margin-top: 1.5rem; max-width: 48rem; } details.note summary { cursor: pointer; font-family: var(--font-nav); }
+
+/* search */
+.hits { list-style: none; padding: 0; }
+.hits li { background: var(--panel); border: 1px solid var(--border); padding: 8px 12px; margin: 6px 0; overflow-wrap: anywhere; }
+.hits .src { font: .95rem var(--font-nav); }
+.hits .kwic { font-family: "Junicode", Georgia, serif; }
+
+h1.long { font-size: 2.1rem; line-height: 1.15; text-wrap: balance; }
+@media (max-width: 640px) { .brand { white-space: normal; font-size: 1.6rem; } }
