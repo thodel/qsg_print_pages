@@ -103,3 +103,4 @@ h1.long { font-size: 2.1rem; line-height: 1.15; text-wrap: balance; }
 #piece ol.bib li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0 .6rem; padding: .28rem 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
 #piece ol.bib li:target { background: #fff6d5; }
 #piece ol.bib .bn { text-align: right; font-variant-numeric: tabular-nums; color: #666; text-decoration: none; }
+#piece ol.bib.reg li { display: block; padding: .15rem 0 .15rem 1.2rem; text-indent: -1.2rem; background: none; border: 0; border-bottom: 1px solid #eee; margin: 0; box-shadow: none; }

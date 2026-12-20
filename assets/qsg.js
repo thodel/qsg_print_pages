@@ -273,3 +273,12 @@ if (qform) (() => {
   if (p.get("vol")) sel.value = p.get("vol");
   if (p.get("q")) { q.value = p.get("q"); go(); }
 })();
+
+// ---------------------------------------------------------------- Barth: to a number ([[first number, "VOL/d/KEY"], …])
+document.querySelectorAll("input.bgo").forEach(el => el.addEventListener("change", async () => {
+  const n = parseInt(el.value.replace(/\D/g, ""), 10), root = el.dataset.root;
+  const rs = Number.isFinite(n) ? await getJSON(root + "s/barth.json") : [];
+  let hit = rs[0];
+  for (const r of rs) { if (r[0] <= n) hit = r; else break; }
+  if (hit) location.href = `${root}v/${hit[1]}.html#n${n}`; else { el.value = ""; el.placeholder = "nicht da"; }
+}));
