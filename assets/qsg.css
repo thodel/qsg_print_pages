@@ -97,3 +97,9 @@ details.note { margin-top: 1.5rem; max-width: 48rem; } details.note summary { cu
 
 h1.long { font-size: 2.1rem; line-height: 1.15; text-wrap: balance; }
 @media (max-width: 640px) { .brand { white-space: normal; font-size: 1.6rem; } }
+
+/* Barth: a bibliography, one title per row, its running number in the margin (#n3831) */
+#piece ol.bib { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+#piece ol.bib li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0 .6rem; padding: .28rem 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+#piece ol.bib li:target { background: #fff6d5; }
+#piece ol.bib .bn { text-align: right; font-variant-numeric: tabular-nums; color: #666; text-decoration: none; }
